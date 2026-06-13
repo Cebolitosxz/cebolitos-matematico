@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  .dark {
+    --bg: #0b1120;
+    --surface: #141e2e;
+    --border: #1e2f45;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+
+  body {
+    @apply bg-[var(--bg)] text-[var(--text)] transition-colors duration-300;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Nunito", "Inter", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Card base */
+  .card {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-sm;
+  }
+
+  /* Formula block */
+  .formula-block {
+    @apply bg-brand-50 dark:bg-brand-900/30 border-l-4 border-brand-500 rounded-r-xl px-5 py-4 my-4 font-mono text-lg;
+  }
+
+  /* Step block */
+  .step-block {
+    @apply flex gap-3 items-start my-3;
+  }
+
+  /* Alert / warning */
+  .alert-warning {
+    @apply bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-xl p-4 my-4;
+  }
+
+  /* Tip block */
+  .tip-block {
+    @apply bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-700 rounded-xl p-4 my-4;
+  }
+
+  /* Quiz option button */
+  .quiz-option {
+    @apply w-full text-left px-4 py-3 rounded-xl border-2 border-[var(--border)] 
+           hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/30 
+           transition-all duration-200 cursor-pointer font-medium;
+  }
+  .quiz-option.correct {
+    @apply border-brand-500 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300;
+  }
+  .quiz-option.incorrect {
+    @apply border-red-400 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300;
+  }
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-brand-400 rounded-full; }
